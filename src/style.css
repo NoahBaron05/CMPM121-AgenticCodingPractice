@@ -1,5 +1,278 @@
-.icon {
-  width: 64px;
-  vertical-align: top;
-  border: 1px solid salmon;
+/* Paperclip Foundry theme - industrial / metallic look */
+:root {
+  --bg-0: #0b0f12; /* deep background */
+  --bg-1: #0f1417; /* slightly lighter */
+  --card: #121619; /* card surface */
+  --accent: #00b4d8; /* cyan accent */
+  --accent-2: #ffb703; /* warm accent */
+  --muted: #9aa5ad; /* muted text */
+  --metal: linear-gradient(180deg, #2b2f31 0%, #1b1f21 100%);
+  --glass: rgba(255, 255, 255, 0.03);
+  --glass-2: rgba(255, 255, 255, 0.02);
+  --radius: 12px;
+  --shadow: 0 10px 30px rgba(2, 6, 10, 0.6);
+  --success: #3ad29f;
+  font-size: 16px;
+}
+
+/* Page layout */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  background:
+    radial-gradient(
+      1000px 500px at 12% 8%,
+      rgba(0, 180, 216, 0.04),
+      transparent 6%
+    ),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  color: #e6eef3;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding: 28px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Game tile */
+.game-tile {
+  width: min(980px, 96vw);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  position: relative;
+  overflow: visible;
+}
+
+/* Header with logo and title */
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.logo-wrap {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 -3px 8px rgba(0, 0, 0, 0.45);
+}
+.logo {
+  color: var(--accent);
+  filter: drop-shadow(0 4px 10px rgba(0, 180, 216, 0.12));
+}
+
+/* Title & subtitle */
+.game-title {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+.game-subtitle {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* tile content (keeps the previous #counter-container name but scoped) */
+.tile-content #counter-container {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  border: none;
+}
+.header-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Count label */
+#count {
+  font-weight: 800;
+  font-size: 1.05rem;
+  padding: 8px 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.45),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.01);
+}
+
+/* Total rate */
+#total-rate {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.01);
+}
+
+/* Buttons - base style */
+button {
+  cursor: pointer;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #081219;
+  background: linear-gradient(180deg, var(--accent), #008aa8);
+  box-shadow: 0 8px 18px rgba(4, 18, 24, 0.45);
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-size: 0.95rem;
+}
+
+/* button special size */
+.buy-btn {
+  padding: 8px 10px;
+  font-weight: 700;
+}
+
+/* Secondary / disabled look */
+button[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* Hover/active */
+button:not([disabled]):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(4, 18, 24, 0.6);
+}
+button:not([disabled]):active {
+  transform: translateY(0);
+  box-shadow: 0 6px 12px rgba(4, 18, 24, 0.55);
+}
+
+/* Toggle styling (auto on/off) */
+#autoclick-toggle {
+  background: linear-gradient(180deg, var(--accent-2), #d89d00);
+  color: #081219;
+}
+
+/* Producers grid and cards */
+.producers {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.producer {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.015),
+    rgba(255, 255, 255, 0.01)
+  );
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  min-width: 180px;
+}
+
+/* Producer count badge */
+.prod-count {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.18));
+  color: #eaf6f9;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+/* power text */
+.prod-power {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* small ephemeral splash messages */
+.splash {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  opacity: 1;
+  transform-origin: right top;
+  transition: transform 300ms ease, opacity 300ms;
+  z-index: 30;
+}
+.splash.info {
+  color: var(--accent);
+}
+.splash.warn {
+  color: #ffb3a3;
+}
+.splash.fade {
+  transform: translateY(-8px) scale(0.98);
+  opacity: 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 720px) {
+  .game-tile {
+    padding: 14px;
+  }
+  .logo-wrap {
+    width: 48px;
+    height: 48px;
+  }
+  .producer {
+    min-width: 150px;
+  }
+}
+
+/* small utility */
+.hidden {
+  display: none !important;
 }
